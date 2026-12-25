@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.semp.doublexp'
+version = '1.0.1'
+
+repositories {
+    maven {
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    // Paper API는 서버에서 제공
+    compileOnly 'io.papermc.paper:paper-api:26.4.1.build.+'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+tasks.named('jar', Jar).configure {
+    archiveBaseName = 'DoubleXP'
+    archiveVersion = project.version.toString()
+}
