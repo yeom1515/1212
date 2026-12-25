@@ -1,0 +1,6 @@
+name: DoubleXP
+version: '1.0.1'
+main: com.semp.doublexp.DoubleXPPlugin
+description: Doubles player experience gained on Paper 26.4.1.
+author: DoubleXP
+api-version: '26.4.1'
